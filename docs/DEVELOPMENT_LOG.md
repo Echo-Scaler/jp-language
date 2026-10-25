@@ -10,6 +10,7 @@ This document tracks all sequential development steps, architectural decisions, 
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | [STEP-001](#step-001-project-discovery-git-baseline-and-planning-documentation) | 2026-10-25 | Phase 1 & 2 | Project discovery, Git initialization, planning documentation baseline, and workflow setup | Senior Architect / AI | **COMPLETED** |
 | [STEP-002](#step-002-core-project-foundation-astro--tailwind--laravel-11) | 2026-10-25 | Phase 3 | Core project foundation: Astro + Tailwind + React frontend and Laravel 11 REST API backend with Sanctum | Senior Architect / AI | **COMPLETED** |
+| [STEP-003](#step-003-database-migrations--seeds-baseline) | 2026-10-25 | Phase 3 | Database migrations and seeds: users, kana, vocabulary, kanji, grammar, progress, bookmarks | Senior Architect / AI | **COMPLETED** |
 
 ---
 
@@ -97,3 +98,41 @@ Scaffold and verify the core dual-tier application foundation:
 #### 4. Next Steps
 - Await user review and approval for STEP-002.
 - Proceed to **TASK-003 (STEP-003)**: Database Migrations & Seeds Baseline (normalized tables for users, kana, vocabulary, kanji, grammar).
+
+---
+
+### STEP-003: Database Migrations & Seeds Baseline
+
+- **Step ID:** `STEP-003`
+- **Date:** 2026-10-25
+- **Phase:** Phase 3 (Foundation / Persistence Tier)
+- **Status:** **COMPLETED**
+
+#### 1. Objective
+Design, implement, and verify the normalized database schema and seeders for core educational content:
+1. Migrations for `user_profiles`, `kana_characters`, `vocabulary`, `vocabulary_examples`, `kanji`, `kanji_readings`, `kanji_examples`, `grammar_lessons`, `grammar_examples`, `user_vocabulary_progress`, `user_kanji_progress`, `user_grammar_progress`, and `bookmarks`.
+2. Eloquent models with typed casts and relational linkages.
+3. Seeders for Hiragana/Katakana (92 characters), verified JLPT N5 vocabulary, JLPT N5 kanji, and JLPT N5 grammar lessons with Japanese, English, and Burmese content.
+4. Zero tables or schema for voice recordings, speech assessment, or microphone capture (strict exclusion compliance).
+
+#### 2. Architecture & Implementation Highlights
+- **Migrations:**
+  - `2026_10_25_140000_create_user_profiles_table.php`: Profile extension for learning preferences, streak tracking, and daily study goals.
+  - `2026_10_25_140001_create_kana_characters_table.php`: Hiragana & Katakana character tables with romaji, stroke counts, and audio references.
+  - `2026_10_25_140002_create_vocabulary_tables.php`: Normalized vocabulary with composite indexes and 1:N example sentences with bilingual translations.
+  - `2026_10_25_140003_create_kanji_tables.php`: Normalized kanji table with separate readings (`onyomi`, `kunyomi`) and compound examples.
+  - `2026_10_25_140004_create_grammar_tables.php`: Structured grammar lessons with variation examples (`positive`, `negative`, `past`, `dialogue`).
+  - `2026_10_25_140005_create_user_progress_and_bookmark_tables.php`: Progress trackers and polymorphic bookmarks with cascading deletes.
+- **Eloquent Models:** `UserProfile`, `KanaCharacter`, `Vocabulary`, `VocabularyExample`, `Kanji`, `KanjiReading`, `KanjiExample`, `GrammarLesson`, `GrammarExample`, `UserVocabularyProgress`, `UserKanjiProgress`, `UserGrammarProgress`, `Bookmark`.
+- **Seeders:** `KanaSeeder` (92 kana), `VocabularySeeder` (N5 core words with Burmese translations), `KanjiSeeder` (N5 kanji with readings and compounds), `GrammarSeeder` (N5 core grammar with explanations and variations).
+
+#### 3. Verification & Testing
+- `backend`: Executed `php artisan migrate` -> 6 migrations executed successfully.
+- `backend`: Executed `php artisan db:seed` -> 4 seeders executed cleanly.
+- `backend`: Executed `php artisan migrate:rollback && php artisan migrate && php artisan db:seed` -> Verified clean teardown and reconstruction.
+- `backend`: Executed `php artisan test` -> 9 tests passed, 40 assertions (0 failures), covering models, seeders, relationships, and cascading deletes.
+- `frontend`: Executed `npm test` -> 3 tests passed (0 failures).
+
+#### 4. Next Steps
+- Await user review and approval for STEP-003.
+- Proceed to **TASK-004 (STEP-004)**: Authentication API & Sanctum (Registration, Login, Profile preferences, Token issuance, and Guest exploration mode).
