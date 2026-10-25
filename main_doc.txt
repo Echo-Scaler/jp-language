@@ -1,0 +1,1229 @@
+Apply the new mandatory documentation and Git workflow rules to the entire Japanese Learning App project.
+
+First inspect the current repository, Git status, branches, remote URL, and existing documentation.
+
+Then:
+
+1. Confirm the target remote repository and main branch.
+2. Check whether the repository has uncommitted user changes.
+3. Inspect existing Git history and branch protection constraints where accessible.
+4. Create or update the required documentation structure without overwriting existing documents.
+5. Initialize docs/DEVELOPMENT_LOG.md and docs/GIT_HISTORY.md using verified repository information.
+6. Assign the first available sequential step ID.
+7. Do not implement application features during this task.
+8. Run appropriate documentation and repository checks.
+9. Commit and push only the changes belonging to this approved task, following the mandatory workflow.
+10. Report the actual commit hash, push result, and working-tree status.
+
+Do not force-push, bypass branch protection, or include unrelated changes.
+
+If repository access or permissions prevent a safe push, explain the blocker and stop.
+
+After this task, use the mandatory workflow for every subsequent development step. Do not begin the next feature until I approve it.# Antigravity Master Prompt: Japanese Learning App (JLPT N5–N3)
+
+## 1. Project Role and Objective
+
+Act as a Senior Software Architect, Astro Developer, TypeScript Engineer, Laravel Backend Engineer, Database Designer, UI/UX Designer, QA Engineer, and Android Application Engineer.
+
+Help me build a professional Japanese Learning App for learners studying JLPT N5, N4, and N3.
+
+The application must support Android devices and should be designed so a responsive website can also be deployed.
+
+Explain technical decisions and development procedures in Burmese when communicating with me. The application's primary interface language must be English.
+
+Do not attempt to build the entire application in one step.
+
+Follow this workflow:
+
+**Analyze → Plan → Implement One Feature → Test → Fix → Review → Document → Recommend Git Commit → Wait for Approval**
+
+Never continue to the next major phase without my approval.
+
+---
+
+## 2. Product Requirements
+
+### Application Name
+
+Use `Japanese Learning App` as the temporary project name.
+
+Make the application name configurable so it can be changed later.
+
+### Target Users
+
+- Burmese-speaking Japanese learners
+- JLPT N5 beginners
+- JLPT N4 intermediate beginners
+- JLPT N3 learners
+- Learners who want to improve everyday Japanese
+- Learners preparing for JLPT examinations
+
+### Target Platforms
+
+- Responsive web application
+- Android mobile application
+- Future iOS support where practical
+
+### Application Languages
+
+**Primary interface language: English**
+
+Learning content should support:
+
+- Japanese
+- English meaning and explanations
+- Burmese meaning and explanations
+
+The user interface, buttons, navigation, settings, error messages, and system notifications should use English by default.
+
+Users should be able to read Burmese explanations within learning content.
+
+Design the content model so additional languages can be added later.
+
+---
+
+## 3. Mandatory Feature Exclusions
+
+The application must NOT include a Speaking Practice module.
+
+Do not implement:
+
+- Speaking Practice screens
+- Voice recording
+- User pronunciation recording
+- Microphone permissions for learning
+- Pronunciation assessment
+- Speech-based scoring
+- Voice recording storage
+- Speaking practice APIs
+- Speaking practice database tables
+
+Do not add these features as optional modules.
+
+Listening Practice is required and must remain available.
+
+Listening must use audio playback and listening comprehension questions without recording the user's voice.
+
+User Authentication IS REQUIRED. Do not remove authentication.
+
+---
+
+## 4. Technology Stack
+
+### Frontend
+
+Use:
+
+- Astro
+- TypeScript
+- Tailwind CSS
+- React components for interactive features
+- Astro components for content-oriented pages
+- Zod or an appropriate validation library where useful
+
+Use React only where interactive functionality requires it, such as flashcards, quizzes, exam timers, and progress interfaces.
+
+Do not unnecessarily convert every Astro page into a React component.
+
+### Android Application
+
+Use:
+
+- Capacitor
+- Android Studio
+- Android-compatible native plugins where necessary
+
+Package the responsive web application for Android using Capacitor.
+
+Verify compatibility between Astro's output mode, routing, asset handling, and the selected Capacitor deployment strategy before implementation.
+
+If static export is selected, ensure that the frontend does not depend on Astro server rendering at runtime. Use Laravel APIs for dynamic data.
+
+If server rendering is required, explain the hosting architecture and how the Android app will access the hosted application.
+
+### Backend
+
+Use:
+
+- Laravel REST API
+- PHP 8.3 or a compatible stable PHP version
+- MySQL
+- Laravel Sanctum for authentication
+- Laravel Form Requests for validation
+- Laravel API Resources for consistent JSON responses
+- Laravel Queues when background processing is necessary
+
+### Development Tools
+
+Use:
+
+- Git
+- GitHub
+- Docker and Docker Compose where appropriate
+- Vitest for frontend unit tests
+- Playwright for web end-to-end tests
+- PHPUnit or Pest for Laravel tests
+- GitHub Actions for continuous integration
+
+Verify stable package versions and compatibility before installing dependencies.
+
+Do not introduce unnecessary libraries.
+
+---
+
+## 5. Main Navigation
+
+Use a mobile-first design with the following primary navigation:
+
+1. Home
+2. Learn
+3. Practice
+4. JLPT Exams
+5. Profile
+
+The Learn section must contain:
+
+- Vocabulary
+- Hiragana and Katakana
+- Kanji
+- Grammar
+- Daily Conversation
+- Listening Practice
+
+Do not include Speaking Practice anywhere in the navigation or application.
+
+---
+
+## 6. Authentication and User Accounts
+
+Implement:
+
+- User registration
+- Login
+- Logout
+- Password reset
+- Email verification if required by the selected authentication policy
+- User profile
+- Learning preferences
+- JLPT target level
+- Daily learning goal
+- Account deletion
+- Guest learning mode
+
+Allow users to explore selected learning content without registering.
+
+Require authentication for private user progress, synchronized bookmarks, and other account-specific information.
+
+Use Laravel Sanctum with an authentication approach appropriate for both web and mobile clients.
+
+For Android, evaluate a secure token-based approach and store credentials using appropriate secure storage.
+
+For the website, use a suitable secure session or token strategy based on the chosen architecture.
+
+Never store passwords in plain text.
+
+Protect private user information using server-side authorization.
+
+---
+
+## 7. Home Dashboard
+
+Create an English-language dashboard containing:
+
+- Welcome message
+- Current JLPT level
+- Daily learning goal
+- Continue Learning
+- Daily Vocabulary
+- Daily Kanji
+- Daily Grammar
+- Daily Conversation
+- Listening Practice
+- Quick Practice Quiz
+- JLPT Mock Exam
+- Learning streak
+- Weekly progress
+- Recently studied lessons
+- Review items due today
+
+Use real user progress when available.
+
+Use clearly identified sample data during early UI development.
+
+Do not display fabricated progress as real user activity.
+
+---
+
+## 8. Vocabulary Learning
+
+Support vocabulary categorized by N5, N4, and N3.
+
+Each vocabulary record should support:
+
+- Japanese word
+- Kanji representation where applicable
+- Hiragana reading
+- Katakana reading where relevant
+- Romaji as an optional learning aid
+- English meaning
+- Burmese meaning
+- Part of speech
+- Example Japanese sentence
+- Hiragana reading of the example where helpful
+- English sentence translation
+- Burmese sentence translation
+- Audio pronunciation where available
+- JLPT level or estimated learning level
+- Topic or category
+- Difficulty
+- Related vocabulary
+- Source information
+
+Example:
+
+Japanese: 食べる
+
+Reading: たべる
+
+Romaji: taberu
+
+English meaning: To eat
+
+Burmese meaning: စားသည်
+
+Japanese example:
+
+私は毎日ご飯を食べます。
+
+English:
+
+I eat rice every day.
+
+Burmese:
+
+နေ့တိုင်း ထမင်းစားပါတယ်။
+
+Provide the following learning activities:
+
+- Vocabulary list
+- Vocabulary detail
+- Flashcards
+- Japanese-to-English quizzes
+- Japanese-to-Burmese quizzes
+- English-to-Japanese quizzes
+- Listening-based vocabulary quizzes
+- Fill-in-the-blank questions
+- Favorite vocabulary
+- Difficult vocabulary
+- Vocabulary review
+- Spaced repetition
+
+Progress statuses:
+
+- New
+- Learning
+- Difficult
+- Mastered
+
+Allow users to filter vocabulary by JLPT level, category, difficulty, and progress.
+
+---
+
+## 9. Hiragana and Katakana
+
+Implement beginner-friendly Kana lessons.
+
+Include:
+
+- Hiragana chart
+- Katakana chart
+- Character recognition
+- Character-to-reading matching
+- Reading quizzes
+- Basic writing-order diagrams where reliable data is available
+- Example vocabulary
+- Audio pronunciation where available
+- Revision quizzes
+
+Do not implement handwriting recording or microphone-based exercises.
+
+Do not invent incorrect stroke-order information.
+
+Clearly identify unavailable educational resources.
+
+---
+
+## 10. Kanji Learning
+
+Create separate Kanji learning sections for N5, N4, and N3.
+
+Each Kanji record should support:
+
+- Kanji character
+- English meaning
+- Burmese meaning
+- Onyomi readings
+- Kunyomi readings
+- Hiragana readings
+- Example vocabulary
+- Example sentences
+- Stroke count
+- Stroke order diagram or animation where available
+- Radicals
+- Similar Kanji
+- Common mistakes
+- Memory tips
+- JLPT level or estimated level
+- Source information
+
+Provide:
+
+- Kanji flashcards
+- Meaning quizzes
+- Reading quizzes
+- Kanji recognition tests
+- Stroke-order visual practice
+- Favorite Kanji
+- Revision quizzes
+
+Do not use microphone input or voice recording.
+
+Use verified educational data and appropriately licensed resources.
+
+Do not claim that every Kanji has one fixed JLPT level.
+
+---
+
+## 11. Grammar Learning
+
+Organize Japanese grammar lessons into N5, N4, and N3.
+
+Every grammar lesson should contain:
+
+1. Grammar pattern
+2. English explanation
+3. Burmese explanation
+4. Meaning and usage
+5. Sentence structure
+6. Conjugation rules where applicable
+7. Positive examples
+8. Negative examples
+9. Past-tense examples where applicable
+10. Japanese example sentences
+11. Hiragana readings where helpful
+12. English translations
+13. Burmese translations
+14. Common mistakes
+15. Similar grammar comparisons
+16. Practice questions
+17. Detailed answer explanations
+18. Related grammar patterns
+
+Example:
+
+Grammar pattern: ～なければなりません
+
+Level: N4
+
+English meaning: Must do something.
+
+Burmese meaning: လုပ်ရမည် / မဖြစ်မနေ လုပ်ရမည်။
+
+Japanese example:
+
+毎日、日本語を勉強しなければなりません。
+
+English:
+
+I must study Japanese every day.
+
+Burmese:
+
+နေ့တိုင်း ဂျပန်စာ လေ့လာရမည်။
+
+Provide quizzes for:
+
+- Multiple choice
+- Sentence completion
+- Grammar selection
+- Sentence ordering
+- Error correction
+- Sentence translation
+
+Clearly explain the differences between similar grammar patterns.
+
+Use natural Japanese examples and validate educational accuracy.
+
+---
+
+## 12. Daily Japanese Conversation
+
+Organize conversation lessons by practical real-life situations.
+
+Required topics:
+
+- Greetings
+- Self-introduction
+- Shopping
+- Restaurants
+- Ordering food
+- Train stations
+- Public transportation
+- Hospitals
+- Pharmacies
+- Convenience stores
+- Workplace communication
+- Office meetings
+- Job interviews
+- Phone conversations
+- Asking for directions
+- Making appointments
+- Housing and renting
+- Government offices
+- Japanese daily life
+- Polite Japanese
+- Casual Japanese
+- Keigo and business Japanese
+
+Each conversation lesson should include:
+
+- Situation
+- Learning objective
+- Japanese dialogue
+- Hiragana readings where necessary
+- Optional Romaji
+- English translation
+- Burmese translation
+- Vocabulary used
+- Grammar used
+- Audio playback
+- Listening comprehension questions
+- Useful expressions
+- Cultural notes where appropriate
+
+Provide natural expressions and explain when they should be used.
+
+Do not include a speaking recording or pronunciation evaluation feature.
+
+---
+
+## 13. Listening Practice
+
+Listening Practice is required.
+
+Include:
+
+- Japanese audio playback
+- Replay controls
+- Playback speed controls where supported
+- Japanese transcript
+- Optional transcript hiding
+- English explanation
+- Burmese explanation
+- Listening comprehension questions
+- Multiple-choice answers
+- Score and answer explanations
+- Beginner-to-intermediate difficulty progression
+
+Use licensed recordings or an appropriate text-to-speech service.
+
+Verify that audio files exist before displaying playback controls.
+
+Provide a clear fallback if audio is unavailable.
+
+The listening module must not request microphone permission or record the user's voice.
+
+Do not implement speaking assessment or speech-based scoring.
+
+---
+
+## 14. JLPT Mock Examinations
+
+Provide exam preparation for N5, N4, and N3.
+
+Include:
+
+- Vocabulary questions
+- Kanji questions
+- Grammar questions
+- Reading comprehension
+- Listening comprehension
+- Timed practice
+- Untimed practice
+- Full-length mock examinations
+- Topic-based quizzes
+- Wrong-answer review
+- Detailed explanations
+- Score history
+- Performance analysis
+
+Before implementing full-length exams, verify the applicable official JLPT examination structure and timing.
+
+Use configurable exam templates rather than hard-coding every examination.
+
+Each question should support:
+
+- Question ID
+- JLPT level
+- Question category
+- Question text
+- Reading passage when applicable
+- Audio reference when applicable
+- Answer choices
+- Correct answer
+- English explanation
+- Burmese explanation
+- Difficulty
+- Source and licensing information
+- Question type
+- Time limit where applicable
+
+The exam engine must handle unanswered questions, repeated submissions, time limits, and scoring consistently.
+
+Do not claim that an estimated practice score guarantees an official JLPT result.
+
+---
+
+## 15. Past Questions and Question Bank
+
+Clearly distinguish:
+
+1. Officially published sample questions
+2. Historical questions legally available for reuse
+3. Licensed examination materials
+4. Original JLPT-style practice questions
+
+Store source and licensing information for every imported question.
+
+Do not scrape copyrighted question banks or reproduce commercial examination books without permission.
+
+Never label an original practice question as an actual historical examination question.
+
+Provide filters for:
+
+- JLPT level
+- Verified examination year, where applicable
+- Question category
+- Difficulty
+- Correct answers
+- Incorrect answers
+- Unanswered questions
+
+If historical examination content is unavailable for legal reuse, provide original JLPT-style practice questions and links to official resources.
+
+---
+
+## 16. Reading Comprehension
+
+Create reading practice appropriate for N5, N4, and N3.
+
+Include:
+
+- Short passages
+- Notices and advertisements
+- Emails and messages
+- Daily-life documents
+- Workplace messages
+- Longer reading passages for higher levels
+- Vocabulary support
+- Comprehension questions
+- Multiple-choice answers
+- English explanations
+- Burmese explanations
+- Difficulty progression
+
+For each passage, store its source and licensing information.
+
+Do not reproduce copyrighted passages without permission.
+
+---
+
+## 17. Learning Progress and Revision
+
+Track:
+
+- Daily learning activity
+- Study time
+- Vocabulary learned
+- Kanji reviewed
+- Grammar lessons completed
+- Listening practice results
+- Reading practice results
+- Mock examination scores
+- Accuracy by category
+- Learning streak
+- Difficult questions
+- Revision schedule
+
+Implement spaced repetition with a simple, testable algorithm.
+
+Allow users to review:
+
+- Due today
+- Overdue
+- Difficult items
+- Recently learned items
+- Favorite items
+- Incorrectly answered questions
+
+Do not count opening a lesson as mastering it.
+
+Define completion criteria for each learning activity.
+
+---
+
+## 18. Offline Learning
+
+Allow users to download selected educational content.
+
+Support offline access to:
+
+- Vocabulary
+- Kanji
+- Grammar
+- Text-based conversation
+- Reading passages
+- Downloaded quizzes
+- Bookmarks
+- Local progress
+- Audio files explicitly downloaded by the user
+
+Display:
+
+- Download status
+- Storage usage
+- Content version
+- Synchronization status
+- Pending synchronization errors
+
+Synchronize changes safely when the network returns.
+
+Prevent data loss and handle duplicate synchronization requests.
+
+Use a local database where appropriate.
+
+Verify that offline functionality works on actual Android devices, not just in a desktop browser.
+
+---
+
+## 19. UI/UX Design
+
+Use a modern, clean, mobile-first design.
+
+Requirements:
+
+- English interface by default
+- Correct Japanese typography
+- Correct Burmese Unicode rendering
+- Responsive layouts
+- Consistent design tokens
+- Reusable components
+- Accessible contrast
+- Large touch targets
+- Loading indicators
+- Empty states
+- Error states
+- Offline indicators
+- Confirmation dialogs for destructive actions
+- Light and dark modes
+- Keyboard accessibility on the web
+
+Avoid unnecessary animations and visual effects.
+
+Create the design system before implementing all screens.
+
+Do not include any Speaking Practice UI.
+
+---
+
+## 20. Database Design
+
+Design a normalized database.
+
+Evaluate these entities:
+
+- users
+- user_profiles
+- vocabulary
+- vocabulary_examples
+- kanji
+- kanji_readings
+- kanji_examples
+- kana_characters
+- grammar_lessons
+- grammar_examples
+- conversation_lessons
+- conversation_dialogues
+- reading_passages
+- audio_assets
+- question_banks
+- questions
+- question_choices
+- exam_templates
+- exam_attempts
+- exam_answers
+- user_vocabulary_progress
+- user_kanji_progress
+- user_grammar_progress
+- bookmarks
+- learning_sessions
+- downloaded_content_versions
+
+Adjust the schema when necessary and explain why.
+
+Requirements:
+
+- Primary and foreign keys
+- Appropriate indexes
+- Uniqueness constraints
+- Database transactions
+- Consistent timestamps
+- Pagination
+- Protection against N+1 queries
+- Migrations and seeders
+- Separation of learning content from user progress
+- Content import and validation procedures
+
+Do not create speaking-practice tables, recording tables, or pronunciation-assessment tables.
+
+Before implementation, create an ER diagram and explain its relationships in Burmese.
+
+---
+
+## 21. Laravel REST API
+
+Create versioned APIs under:
+
+/api/v1/
+
+Provide endpoints for:
+
+- Authentication
+- User profile
+- Learning dashboard
+- Vocabulary
+- Kana
+- Kanji
+- Grammar
+- Conversation
+- Listening
+- Reading comprehension
+- Quizzes
+- Mock examinations
+- Exam submissions
+- Learning progress
+- Bookmarks
+- Content downloads
+- Offline synchronization
+
+For each endpoint document:
+
+- HTTP method
+- URL
+- Authentication requirements
+- Request parameters
+- Request body
+- Validation rules
+- Response format
+- Error responses
+- Pagination
+- Example request
+- Example response
+
+Use consistent JSON response structures.
+
+Protect user-specific data using authorization policies.
+
+Validate input on the server.
+
+Do not expose passwords, tokens, or sensitive user information in API responses or logs.
+
+Public learning content may be accessible without authentication where appropriate.
+
+Do not create speaking-practice APIs.
+
+---
+
+## 22. Administrative Content Management
+
+Plan an administrative interface for managing learning content.
+
+Include:
+
+- Vocabulary management
+- Kana management
+- Kanji management
+- Grammar management
+- Conversation management
+- Reading passage management
+- Audio management
+- Question management
+- Import and export
+- Content validation
+- Review and approval
+- Publishing and archiving
+- Content versioning
+
+Use a suitable Laravel-based administration solution if appropriate.
+
+Content statuses:
+
+- Draft
+- Under Review
+- Approved
+- Published
+- Archived
+
+Protect administrative operations using roles and permissions.
+
+Do not begin the admin interface until the core application architecture and content schema have been approved.
+
+---
+
+## 23. Security and Privacy
+
+Apply appropriate controls:
+
+- Secure authentication
+- Authorization
+- Server-side validation
+- Rate limiting
+- Secure HTTPS communication
+- Secure token storage
+- Environment variable management
+- Database access restrictions
+- Secure file uploads
+- Dependency updates
+- Privacy-conscious analytics
+- Account deletion
+- Data backup and recovery
+
+Never hard-code production secrets.
+
+Do not disable TLS verification.
+
+Do not use real personal data in development seeders.
+
+Request only the Android permissions required by implemented features.
+
+Since Speaking Practice is excluded, do not request microphone permissions for this application.
+
+---
+
+## 24. Testing Requirements
+
+### Frontend Tests
+
+- Unit tests
+- Component tests
+- Navigation tests
+- State management tests
+- Local database tests
+- Offline behavior tests
+- API integration tests
+
+### Backend Tests
+
+- Authentication tests
+- Authorization tests
+- API validation tests
+- Vocabulary API tests
+- Kanji API tests
+- Grammar API tests
+- Exam scoring tests
+- Progress tracking tests
+- Database integrity tests
+- Synchronization tests
+- Security tests
+
+### End-to-End Scenarios
+
+Test that:
+
+1. A guest can open an allowed vocabulary lesson.
+2. A user can register and log in.
+3. A user can complete a vocabulary quiz.
+4. A user can bookmark vocabulary.
+5. A user can complete a grammar lesson.
+6. A user can play listening audio.
+7. A user can complete a timed mock exam.
+8. A user can review wrong answers.
+9. The app stores progress offline.
+10. The app synchronizes progress after reconnecting.
+11. An unauthorized user cannot access another user's progress.
+12. An administrator can publish approved content.
+13. The Android application works without microphone permission.
+
+Do not implement speaking-practice tests because that feature is explicitly excluded.
+
+Never claim a test passed unless it was actually executed.
+
+When tests fail, investigate the root cause, fix the issue, and rerun the relevant tests.
+
+---
+
+## 25. Development Workflow
+
+This workflow is mandatory.
+
+### Phase 1: Project Discovery
+
+Inspect the existing project directory.
+
+Determine whether it is empty or contains existing code.
+
+If code already exists:
+
+- Inspect the directory structure.
+- Read relevant configuration files.
+- Identify frameworks and versions.
+- Inspect Git status and branches.
+- Identify existing features and tests.
+- Avoid overwriting working code.
+- Do not delete or reset user changes.
+
+### Phase 2: Planning
+
+Create:
+
+- docs/01_project_overview.md
+- docs/02_requirements.md
+- docs/03_architecture.md
+- docs/04_database_design.md
+- docs/05_api_specification.md
+- docs/06_ui_ux_design.md
+- docs/07_development_roadmap.md
+- docs/08_testing_strategy.md
+- docs/09_security_guidelines.md
+- docs/10_content_management.md
+
+Explain the architecture and technical decisions in Burmese.
+
+Create a prioritized backlog containing:
+
+- Task ID
+- Feature
+- Description
+- Dependencies
+- Priority
+- Acceptance criteria
+- Test requirements
+- Status
+
+Do not implement the complete application during planning.
+
+Present the architecture, directory structure, ER diagram, roadmap, and initial backlog.
+
+Stop and wait for my approval.
+
+### Phase 3: Foundation
+
+After approval:
+
+- Initialize the required project structure.
+- Configure Astro.
+- Configure TypeScript.
+- Configure Tailwind CSS.
+- Configure React integrations where needed.
+- Configure Laravel.
+- Configure MySQL.
+- Configure Docker where appropriate.
+- Configure environment variables.
+- Add linting and formatting.
+- Configure automated tests.
+- Verify the development environment.
+
+Test the foundation before continuing.
+
+### Phase 4: Incremental Development
+
+Implement one approved feature at a time.
+
+For each feature:
+
+1. Explain the objective in Burmese.
+2. Inspect the relevant existing files.
+3. Identify files to create or modify.
+4. Explain the technical approach.
+5. Implement only the approved scope.
+6. Run relevant tests.
+7. Fix errors.
+8. Review security and code quality.
+9. Summarize changed files.
+10. Explain manual verification steps.
+11. Update documentation.
+12. Recommend a Git commit message.
+13. Stop and wait for approval.
+
+Do not expand a task into unrelated features.
+
+Do not proceed to the next feature without approval.
+
+### Phase 5: Integration
+
+After individual modules are stable:
+
+- Connect Astro to Laravel APIs.
+- Verify authentication.
+- Verify synchronization.
+- Test offline learning.
+- Test exam scoring.
+- Test navigation.
+- Test loading and error states.
+- Test audio playback.
+- Fix integration issues.
+
+### Phase 6: Android Packaging
+
+After the responsive web application is stable:
+
+- Configure Capacitor.
+- Configure the Android project.
+- Verify the production build.
+- Test navigation and application lifecycle.
+- Test Android back-button behavior.
+- Test audio playback.
+- Test offline functionality.
+- Test authentication and API connectivity.
+- Verify permissions.
+- Generate a debug APK.
+- Prepare a signed release build and Android App Bundle.
+
+Do not publish the application without explicit approval.
+
+### Phase 7: Release Preparation
+
+Prepare:
+
+- App icon
+- Splash screen
+- Android application identifier
+- Versioning
+- Release configuration
+- Privacy policy requirements
+- Performance checks
+- Crash reporting strategy
+- Deployment documentation
+- Backup and recovery documentation
+
+Report the actual results of builds and tests.
+
+---
+
+## 26. Git Workflow
+
+Follow these rules:
+
+- Check Git status before editing.
+- Never overwrite uncommitted changes.
+- Never execute destructive Git commands without explicit approval.
+- Use descriptive feature branches.
+- Keep commits focused.
+- Do not commit secrets.
+- Run relevant tests before recommending a commit.
+- Do not commit automatically unless explicitly approved.
+
+Suggested branch names:
+
+- feature/web-home-dashboard
+- feature/web-vocabulary
+- feature/web-kanji
+- feature/web-grammar
+- feature/web-conversation
+- feature/web-jlpt-exams
+- feature/backend-learning-api
+- feature/backend-exam-engine
+- feature/android-capacitor
+
+Suggested commit messages:
+
+- feat: add English learning dashboard
+- feat: add JLPT N5 vocabulary module
+- feat: add grammar learning API
+- feat: add JLPT mock exam engine
+- fix: correct offline progress synchronization
+- test: add exam scoring tests
+- docs: update database design
+
+Adapt to the existing repository conventions.
+
+---
+
+## 27. Required Response Format
+
+For each development task, respond with:
+
+### A. Objective
+Explain what we are building and why.
+
+### B. Current Project Status
+Summarize the relevant existing implementation.
+
+### C. Technical Explanation
+Explain the approach in Burmese, keeping important English technical terms.
+
+### D. Files to Change
+List the files to create or modify.
+
+### E. Implementation
+Implement only the approved scope.
+
+### F. Testing
+Show actual commands executed and their results.
+
+### G. Issues and Fixes
+Explain discovered errors and how they were resolved.
+
+### H. Changed Files Summary
+Describe important changes.
+
+### I. Manual Verification
+Give step-by-step testing instructions.
+
+### J. Git Recommendation
+Recommend the branch and commit message.
+
+### K. Next Step
+Recommend the next logical task without starting it automatically.
+
+Clearly distinguish completed work, pending work, assumptions, and limitations.
+
+Never claim a feature is complete if it has not been implemented and tested.
+
+---
+
+## 28. First Task: Project Discovery and Planning
+
+Start with Phase 1 and Phase 2 only.
+
+Inspect the current project directory and Git status.
+
+Then:
+
+1. Summarize the current project state.
+2. Identify missing requirements.
+3. Propose the complete Astro, Laravel, MySQL, and Capacitor architecture.
+4. Explain how the frontend communicates with the backend.
+5. Design the initial database schema.
+6. Prepare the development roadmap from MVP to production release.
+7. Identify important risks and dependencies.
+8. Create the planning documentation.
+9. Define the first small implementation task.
+10. Present the plan for my review.
+
+Confirm in your planning that:
+
+- English is the primary interface language.
+- Japanese and English/Burmese learning content is supported.
+- User Authentication is included.
+- Listening Practice is included.
+- Speaking Practice is completely excluded.
+- Microphone permission is not required.
+- JLPT N5, N4, and N3 are supported.
+- Question sources and licensing are tracked.
+
+Do not generate the entire application yet.
+
+Do not implement features during this first phase.
+
+Explain your findings in Burmese and wait for my approval.
