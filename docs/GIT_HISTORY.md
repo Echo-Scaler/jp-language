@@ -4,9 +4,10 @@ This file records verified Git commits, branch records, push operations, and rep
 
 ---
 
-## 1. Commit Ledger
-
-| `STEP-001` | `db29a1c` | `main` | `docs` | docs: establish project discovery, architecture baseline, and mandatory git workflow | 13 files (`.gitignore`, `docs/*`) | Blocked (No configured push destination; remote URL required) |
+| Step ID | Commit Hash | Branch | Commit Type | Subject | Files Changed | Remote Push Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `STEP-001` | `809645c` | `main` | `docs` | docs: establish project discovery, architecture baseline, and mandatory git workflow | 13 files (`.gitignore`, `docs/*`) | Pushed to origin/main |
+| `STEP-002` | `45f4a53` | `feature/project-foundation` | `feat` | feat: initialize Astro frontend and Laravel 11 API foundation | `frontend/`, `backend/`, `docs/` | Pushed to origin/feature/project-foundation |
 
 ---
 
