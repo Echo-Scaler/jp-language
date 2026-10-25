@@ -1,0 +1,35 @@
+# Git History & Workflow Ledger
+
+This file records verified Git commits, branch records, push operations, and repository configuration notes for the **Japanese Learning App** project.
+
+---
+
+## 1. Commit Ledger
+
+| `STEP-001` | `db29a1c` | `main` | `docs` | docs: establish project discovery, architecture baseline, and mandatory git workflow | 13 files (`.gitignore`, `docs/*`) | Blocked (No configured push destination; remote URL required) |
+
+---
+
+## 2. Remote Configuration & Branch Protection Notes
+
+- **Default Main Branch:** `main`
+- **Target Remote Repository:** Not yet configured on origin. (Awaiting user to provide remote repository URL or GitHub repository creation).
+- **Branch Protection Policy:**
+  - Direct force-pushes (`git push --force`) are strictly prohibited.
+  - No secret keys, credentials, or `.env` files may be committed.
+  - Commits must strictly adhere to conventional commit formatting (`feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`).
+  - Every development task must record an entry in `docs/DEVELOPMENT_LOG.md` and `docs/GIT_HISTORY.md`.
+
+---
+
+## 3. Mandatory Workflow Procedure
+
+For every subsequent development step:
+1. **Analyze:** Inspect repository status, existing code, and branch health.
+2. **Plan:** Define the single task scope, files to change, and verification criteria.
+3. **Implement:** Write code only within the approved scope.
+4. **Test:** Execute automated and manual tests. Verify zero errors.
+5. **Review:** Ensure security, code quality, and absence of prohibited features (e.g. no speaking practice).
+6. **Document:** Update `docs/DEVELOPMENT_LOG.md` and `docs/GIT_HISTORY.md`.
+7. **Commit & Push:** Commit with clear conventional message and push to target branch.
+8. **Wait for Approval:** Present findings and wait for user authorization before starting the next feature.
