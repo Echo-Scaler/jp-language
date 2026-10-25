@@ -9,6 +9,7 @@ This document tracks all sequential development steps, architectural decisions, 
 | Step ID | Date | Phase | Task Summary | Author / Role | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | [STEP-001](#step-001-project-discovery-git-baseline-and-planning-documentation) | 2026-10-25 | Phase 1 & 2 | Project discovery, Git initialization, planning documentation baseline, and workflow setup | Senior Architect / AI | **COMPLETED** |
+| [STEP-002](#step-002-core-project-foundation-astro--tailwind--laravel-11) | 2026-10-25 | Phase 3 | Core project foundation: Astro + Tailwind + React frontend and Laravel 11 REST API backend with Sanctum | Senior Architect / AI | **COMPLETED** |
 
 ---
 
@@ -58,9 +59,41 @@ Establish the project's engineering and architectural foundation without alterin
 - Git repository status verified via `git status`.
 - Preservation of original `main_doc.txt` confirmed.
 - Documentation integrity checked with markdown link and format validation.
-- Initial root commit hash: `db29a1c` (Branch: `main`).
-- Remote push status: Blocked pending remote repository URL configuration.
+- Initial root commit hash: `809645c` (Branch: `main`).
 
-#### 6. Next Steps
-- Await user approval on STEP-001 baseline.
-- Proceed to TASK-002: Core Project Foundation (Astro + Tailwind + Laravel skeleton configuration).
+---
+
+### STEP-002: Core Project Foundation (Astro + Tailwind + Laravel 11)
+
+- **Step ID:** `STEP-002`
+- **Date:** 2026-10-25
+- **Phase:** Phase 3 (Foundation)
+- **Status:** **COMPLETED**
+
+#### 1. Objective
+Scaffold and verify the core dual-tier application foundation:
+1. `frontend/`: Astro 5 with TypeScript strict mode, React 19 integration (`@astrojs/react`), Tailwind CSS v4 (`@tailwindcss/vite`), and Vitest test runner.
+2. `backend/`: Laravel 11 REST API framework with PHP 8.3+, Laravel Sanctum token auth, API routing under `/api/v1/`, and PHPUnit/Pest testing suite.
+
+#### 2. Architecture & Implementation Highlights
+- **Frontend Directory Structure:**
+  - `frontend/src/layouts/Layout.astro`: Base layout importing Tailwind global stylesheet and Google Fonts (Inter, Noto Sans JP, Noto Sans Myanmar).
+  - `frontend/src/pages/index.astro`: Mobile-first responsive foundation dashboard.
+  - `frontend/src/styles/global.css`: Tailwind CSS entrypoint.
+  - `frontend/src/tests/smoke.test.ts`: Vitest test verifying JLPT level configurations and language policies.
+  - `frontend/.env.example`: Public app environment configuration.
+- **Backend Directory Structure:**
+  - `backend/routes/api.php`: Configured `/api/v1/health` and Sanctum `/api/v1/user` routes.
+  - `backend/app/Models/User.php`: Integrated `HasApiTokens` trait for multi-device authentication.
+  - `backend/tests/Feature/HealthCheckTest.php`: Feature test asserting standard JSON envelope on health endpoint.
+  - `backend/.env.example`: Standardized environment configuration template with `APP_NAME="Japanese Learning App"`.
+
+#### 3. Verification & Testing
+- `frontend`: Executed `npm test` -> 3 tests passed (0 failures).
+- `frontend`: Executed `npm run build` -> static build succeeded in 538ms (`dist/index.html`).
+- `backend`: Executed `php artisan test` -> 3 tests passed, 4 assertions (HealthCheckTest, ExampleTest).
+- `.gitignore`: Verified clean separation with zero leakage of `node_modules`, `vendor`, or `.env`.
+
+#### 4. Next Steps
+- Await user review and approval for STEP-002.
+- Proceed to **TASK-003 (STEP-003)**: Database Migrations & Seeds Baseline (normalized tables for users, kana, vocabulary, kanji, grammar).
