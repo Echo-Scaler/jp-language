@@ -11,6 +11,7 @@ This document tracks all sequential development steps, architectural decisions, 
 | [STEP-001](#step-001-project-discovery-git-baseline-and-planning-documentation) | 2026-10-25 | Phase 1 & 2 | Project discovery, Git initialization, planning documentation baseline, and workflow setup | Senior Architect / AI | **COMPLETED** |
 | [STEP-002](#step-002-core-project-foundation-astro--tailwind--laravel-11) | 2026-10-25 | Phase 3 | Core project foundation: Astro + Tailwind + React frontend and Laravel 11 REST API backend with Sanctum | Senior Architect / AI | **COMPLETED** |
 | [STEP-003](#step-003-database-migrations--seeds-baseline) | 2026-10-25 | Phase 3 | Database migrations and seeds: users, kana, vocabulary, kanji, grammar, progress, bookmarks | Senior Architect / AI | **COMPLETED** |
+| [STEP-004](#step-004-authentication-api--sanctum-token-management) | 2026-10-29 | Phase 3 | Authentication API & Sanctum: register, login, logout, profile preferences, account deletion | Senior Architect / AI | **COMPLETED** |
 
 ---
 
@@ -136,3 +137,43 @@ Design, implement, and verify the normalized database schema and seeders for cor
 #### 4. Next Steps
 - Await user review and approval for STEP-003.
 - Proceed to **TASK-004 (STEP-004)**: Authentication API & Sanctum (Registration, Login, Profile preferences, Token issuance, and Guest exploration mode).
+
+---
+
+### STEP-004: Authentication API & Sanctum Token Management
+
+- **Step ID:** `STEP-004`
+- **Date:** 2026-10-29
+- **Phase:** Phase 3 (Foundation / API Layer)
+- **Status:** **COMPLETED**
+
+#### 1. Objective
+Implement and verify complete authentication and user profile management via Laravel Sanctum:
+1. User registration with server-side validation, password hashing, automated profile creation (`N5`/`N4`/`N3`), and Sanctum token issuance.
+2. User login with credential verification and device token issuance.
+3. User logout with active personal access token revocation.
+4. Profile management (`GET` / `PUT /api/v1/profile`) allowing users to read and update learning preferences and daily study goals.
+5. Complete account deletion (`DELETE /api/v1/profile` or `/api/v1/auth/delete-account`) cascading user profile, progress records, and bookmarks.
+6. Guest exploration mode support with unauthenticated access for public content while securing private profile and progress endpoints with HTTP 401 unauthorized envelopes.
+
+#### 2. Architecture & Implementation Highlights
+- **Form Requests with Consistent JSON Envelopes:**
+  - `RegisterRequest.php`: Validates `name`, `email` (unique), `password` (min 8 chars, confirmed), `jlpt_target_level` (in N5, N4, N3), and `daily_goal_minutes`.
+  - `LoginRequest.php`: Validates credentials and optional `device_name`.
+  - `UpdateProfileRequest.php`: Validates selective updates for user name and profile targets.
+- **Resource Transformer:**
+  - `UserResource.php`: Returns standardized user object with nested profile attributes, ISO-8601 timestamps, and zero password/token leakage.
+- **Controllers & Routing:**
+  - `AuthController.php`: Atomic database transaction handling registration, authentication verification, token generation, token revocation on logout, and cascading account deletion.
+  - `ProfileController.php`: Manages profile retrieval and updates inside transactional boundaries.
+  - `routes/api.php`: Configured public `/api/v1/auth/*` routes and protected `/api/v1/profile` routes.
+- **Global Error Envelope:**
+  - `bootstrap/app.php`: Custom `AuthenticationException` renderer returning standardized `{success: false, error: {code: "UNAUTHORIZED", message: "..."}}` 401 responses for API requests.
+
+#### 3. Verification & Testing
+- `backend`: Executed `php artisan test` -> 18 tests passed, 73 assertions (0 failures), verifying registration, login, logout token revocation, validation errors, profile retrieval/update, cascading account deletion, and 401 protection.
+- `frontend`: Executed `npm test` -> 3 tests passed (0 failures).
+
+#### 4. Next Steps
+- Await user review and approval for STEP-004.
+- Proceed to **TASK-005 (STEP-005)**: UI Design System & Navigation (Astro mobile-first layout with bottom navigation bar: Home, Learn, Practice, Exams, Profile, and multilingual typography).

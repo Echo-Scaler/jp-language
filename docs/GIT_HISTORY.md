@@ -8,6 +8,7 @@ This file records verified Git commits, branch records, push operations, and rep
 | `STEP-001` | `809645c` | `main` | `docs` | docs: establish project discovery, architecture baseline, and mandatory git workflow | 13 files (`.gitignore`, `docs/*`) | Pushed to origin/main |
 | `STEP-002` | `45f4a53` | `feature/project-foundation` | `feat` | feat: initialize Astro frontend and Laravel 11 API foundation | `frontend/`, `backend/`, `docs/` | Pushed to origin/feature/project-foundation |
 | `STEP-003` | `bfafd6f` | `feature/database-migrations-seeds` | `feat` | feat: implement normalized database migrations and JLPT N5 seeders | `backend/`, `docs/` | Pushed to origin/feature/database-migrations-seeds |
+| `STEP-004` | `b50e4e3` | `feature/backend-auth-api` | `feat` | feat: implement Laravel Sanctum authentication and profile management API | `backend/`, `docs/` | Ready to push |
 
 ---
 
